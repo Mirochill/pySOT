@@ -1,3 +1,6 @@
+import subprocess
+import sys
+
 import numpy as np
 import pytest
 
@@ -37,6 +40,31 @@ def test_slhd():
         assert np.all(X.shape == (i, 3))
         assert slhd.num_pts == i
         assert slhd.dim == 3
+
+
+def test_slhd_import_does_not_require_pydoe2():
+    script = """
+import importlib.abc
+import sys
+
+class BlockPyDOE2(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname == "pyDOE2":
+            raise ImportError("blocked pyDOE2 import")
+        return None
+
+sys.meta_path.insert(0, BlockPyDOE2())
+from pySOT.experimental_design import SymmetricLatinHypercube
+SymmetricLatinHypercube(dim=2, num_pts=4)
+"""
+    proc = subprocess.Popen(
+        [sys.executable, "-c", script],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    _, stderr = proc.communicate()
+
+    assert proc.returncode == 0, stderr.decode("utf-8")
 
 
 def test_slhd_round():

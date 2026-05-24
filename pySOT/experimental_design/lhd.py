@@ -1,7 +1,6 @@
 import warnings
 
 import numpy as np
-import pyDOE2 as pydoe
 
 from .experimental_design import ExperimentalDesign, _expdes_dist
 
@@ -52,6 +51,8 @@ class LatinHypercube(ExperimentalDesign):
             int_var = np.array([])
 
         def wrapper():
+            import pyDOE2 as pydoe
+
             return pydoe.lhs(self.dim, self.num_pts, iterations=1)
 
         return _expdes_dist(wrapper, self.iterations, lb, ub, int_var)
