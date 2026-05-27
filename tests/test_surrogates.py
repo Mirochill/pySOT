@@ -163,6 +163,15 @@ def test_rbf():
     assert la.norm(df(np.atleast_2d(X[0, :])) - dfhx) < 1e-1
 
 
+def test_add_points_accepts_integer_function_value():
+    rbf = RBFInterpolant(dim=2, lb=np.zeros(2), ub=np.ones(2))
+
+    rbf.add_points(np.array([0.25, 0.75]), 1)
+
+    assert rbf.fX.shape == (1, 1)
+    np.testing.assert_allclose(rbf.fX, np.array([[1.0]]))
+
+
 def test_gp():
     X = make_grid(30)  # Make uniform grid with 30 x 30 points
     gp = GPRegressor(dim=2, lb=np.zeros(2), ub=np.ones(2))

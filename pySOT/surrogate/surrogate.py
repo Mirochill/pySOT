@@ -56,11 +56,10 @@ class Surrogate(ABC):
         :param xx: Points to add
         :type xx: numpy.ndarray
         :param fx: The function values of the point to add
-        :type fx: numpy.array or float
+        :type fx: array-like or scalar
         """
         xx = np.atleast_2d(xx)
-        if isinstance(fx, float):
-            fx = np.array([fx])
+        fx = np.asarray(fx)
         if fx.ndim == 0:
             fx = np.expand_dims(fx, axis=0)
         if fx.ndim == 1:
