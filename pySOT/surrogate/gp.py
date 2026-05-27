@@ -68,7 +68,7 @@ class GPRegressor(Surrogate):
         """
         self._fit()
         xx = to_unit_box(np.atleast_2d(xx), self.lb, self.ub)
-        return self._mu + self._sigma * self.model.predict(xx)
+        return self._mu + self._sigma * np.expand_dims(self.model.predict(xx), axis=1)
 
     def predict_std(self, xx):
         """Predict standard deviation at points xx.

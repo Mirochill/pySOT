@@ -174,6 +174,9 @@ def test_gp():
     np.random.seed(0)
     Xs = np.random.rand(10, 2)
     fhx = gp.predict(Xs)
+    assert fhx.shape == (Xs.shape[0], 1)
+    assert gp.predict_std(Xs).shape == fhx.shape
+    assert gp.predict(Xs[0]).shape == (1, 1)
     fx = f(Xs)
     assert np.max(np.abs(fx - fhx)) < 1e-2
 
